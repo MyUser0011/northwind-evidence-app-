@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Northwind account evidence</title>
+<style>
+:root{--bg:#fff;--fg:#1b1f24;--mu:#5d6773;--bd:#d8dde3;--ac:#0b5c8a;--cd:#f4f6f8;--bad:#b3261e;--wn:#9a5b00}
+@media(prefers-color-scheme:dark){:root{--bg:#13171b;--fg:#e6e9ec;--mu:#9aa5b1;--bd:#2a3138;--ac:#6bb4e0;--cd:#1a1f24;--bad:#ff8a80;--wn:#f0b45a}}
+body{margin:0;font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg)}
+nav{display:flex;gap:2px;flex-wrap:wrap;padding:8px 16px;border-bottom:1px solid var(--bd);position:sticky;top:0;background:var(--bg)}
+nav a{padding:6px 12px;border-radius:6px;color:var(--mu);text-decoration:none}nav a.on{background:var(--ac);color:var(--bg);font-weight:600}
+main{max-width:980px;margin:0 auto;padding:20px 16px 60px}h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:24px 0 8px}
+.mu{color:var(--mu)}.tb{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}th{color:var(--mu);font-weight:600}
+.c{background:var(--cd);border:1px solid var(--bd);border-radius:6px;padding:10px 14px;margin:10px 0}
+.F{color:var(--bad);font-weight:600}.G{color:var(--wn);font-weight:600}
+textarea{width:100%;min-height:440px;box-sizing:border-box;font:14px/1.5 ui-monospace,Menlo,monospace;background:var(--cd);color:var(--fg);border:1px solid var(--bd);border-radius:6px;padding:12px}
+select{padding:4px 8px;background:var(--cd);color:var(--fg);border:1px solid var(--bd);border-radius:6px;margin-right:8px}
+</style></head><body>
+<nav id="nav"></nav><main id="m"></main>
+<script>
+const T=(h,r)=>`<div class="tb"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(x=>`<tr>${x.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const LOG=`03 10:00|US|OK|D-101
+03 10:00|EU|OK|D-101
+07 10:00|US|OK|D-101
+07 10:00|EU|OK|D-101
+08 15:30|US|OK|D-101
+10 10:00|US|OK|D-101
+10 10:00|EU|OK|D-101
+14 02:05|US|OK|D-101
+14 02:10|US|FAIL|D-102
+14 02:30|US|FAIL|D-102
+14 02:50|US|FAIL|D-102
+14 02:52|US|RECOVERED|D-102
+14 02:55|US|OK|D-102
+14 14:00|US|OK|D-102
+14 14:05|US|FAIL|D-103
+14 14:15|US|FAIL|D-103
+14 14:25|US|FAIL|D-103
+14 14:26|US|RECOVERED|D-102
+14 14:30|US|OK|D-102
+14 14:30|EU|OK|D-102
+16 10:00|US|OK|D-102
+16 10:00|EU|OK|D-102
+18 10:55|EU|OK|D-102
+18 11:00|EU|FAIL|D-102
+18 11:00|US|OK|D-102
+18 11:20|EU|FAIL|D-102
+18 11:30|US|OK|D-102
+18 11:40|EU|FAIL|D-102
+18 11:48|EU|RECOVERED|D-102
+18 11:50|EU|OK|D-102
+20 10:00|US|OK|D-102
+20 10:00|EU|OK|D-102
+22 09:05|US|OK|D-102
+22 09:12|US|FAIL|D-104
+22 09:16|US|FAIL|D-104
+22 09:20|US|FAIL|D-104
+22 09:20|US|GAP|probe agent restarted, no data until 09:24
+22 09:24|US|FAIL|D-104
+22 09:28|US|FAIL|D-104
+22 09:31|US|RECOVERED|D-104
+22 09:35|US|OK|D-104
+22 09:35|EU|OK|D-104
+24 10:00|US|OK|D-104
+26 12:30|US|OK|D-104
+26 12:30|EU|OK|D-104
+28 10:00|US|OK|D-104
+28 10:00|EU|OK|D-104
+30 10:00|US|OK|D-104`.split('\n').map((l,i)=>{const p=l.split('|');return['H-'+String(i+1).padStart(2,'0'),'2026-11-'+p[0]+' UTC',p[1],p[2],p[3]]});
+let fr='',fs='',rep=`RECONCILIATION REPORT: Northwind Logistics, November 2026
+
+1. Summary and decision
+
+2. Contract hierarchy (documents, effective dates, controlling terms)
+
+3. Downtime windows (start, end, minutes, region, planned or not, counted or excluded)
+
+4. Uptime and credit calculation
+
+5. Entitlement findings (seats, SSO)
+
+6. Risk register changes
+
+7. Corrections and owners
+
+8. Customer reply
+
+9. Facts / assumptions / unresolved questions / limitations
+
+10. Epilogue
+`;
+const P={
+brief:()=>`<h1>Escalation brief</h1><p class="mu">Account: Northwind Logistics (enterprise). Vendor: Meridian Flow. Month under review: November 2026 (43,200 minutes). Monthly fee: $18,000.</p>
+<div class="c"><b>From:</b> Dana Okafor, IT Director, Northwind Logistics<br><b>Date:</b> 2026-11-24 &nbsp; <b>Ticket:</b> CS-3367<br><br>
+We lost over 4 hours of service in November (252 minutes by our count). Under our SLA that is below 99.5% uptime, so we are owed a 25% credit. Separately, around 60 of our users have been unable to log in since October. Please confirm the credit and fix the login problem.</div>
+<h2>Customer's list</h2>`+T(['Item','Date (UTC)','Minutes claimed','Customer description'],[['A','14 Nov 02:10 to 02:52','42','Maintenance outage'],['B','14 Nov 14:05 to 14:26','21','Outage after release'],['C','22 Nov 09:12 to 09:31','19','Outage'],['D','18 Nov 11:00 to 11:48','48','EU users could not connect'],['E','8 Nov 15:00 to 16:02','62','Pages very slow'],['F','26 Nov, morning','60','Webhooks delivered late'],['<b>Total</b>','','<b>252</b>','']]),
+contracts:()=>`<h1>Contract pack</h1><p class="mu">Documents are shown in document-number order, not date order.</p>
+<div class="c"><b>Order Form OF-2026-014</b> (signed 1 Jun 2026, effective 1 Jul 2026)<br>&sect;2 Seats: 250.<br>&sect;3 Fee: $18,000 per month.<br>&sect;4.1 Availability: 99.9% per calendar month, measured by the health check of the primary region (US) endpoint. Unavailable means the check fails.<br>&sect;4.2 Planned maintenance is excluded if the customer is notified at least 48 hours before it starts.<br>&sect;4.3 Credits: below 99.9% and at or above 99.5% = 10% of the monthly fee. Below 99.5% = 25%.<br>&sect;5 Features: includes SSO (SAML).</div>
+<div class="c"><b>Amendment 1</b> (signed 27 Oct 2026, effective 1 Nov 2026)<br>&sect;1 Section 4.2 of the Order Form is replaced: planned maintenance is excluded if the customer is notified at least 72 hours before it starts. All other terms unchanged.</div>
+<div class="c"><b>Amendment 2</b> (signed 14 Oct 2026, effective 15 Oct 2026)<br>&sect;1 Seats in section 2 increase from 250 to 310. Monthly fee unchanged at $18,000. All other terms unchanged.</div>
+<h2>Billing</h2>`+T(['Invoice','Period','Seats billed','Amount','Credit applied'],[['INV-1010','Oct 2026','250 to 14 Oct, 310 from 15 Oct','$18,000','none'],['INV-1111','Nov 2026','310','$18,000','none']]),
+incidents:()=>{const r=LOG.filter(x=>(!fr||x[2]==fr)&&(!fs||x[3]==fs));
+return `<h1>Incidents and health checks</h1><h2>Deployment timeline (simulated times, UTC)</h2>`+T(['ID','Date and time','Event'],[['D-101','1 Nov 09:00','Baseline release'],['D-102','14 Nov 02:10','Maintenance release (MW-07)'],['D-103','14 Nov 14:05','Feature release. Rolled back to D-102 at 14:26'],['D-104','22 Nov 09:12','Config redeploy after a missing variable. Fixed at 09:31']])+
+`<p class="mu">The Vercel Deployments page shows real creation dates. The simulated times are the ones above.</p><h2>Maintenance notices</h2>`+T(['ID','Maintenance start','Notice sent','Sent to'],[['MW-05','5 Oct 02:00','2 Oct 10:00','Notices contact'],['MW-07','14 Nov 02:10','11 Nov 14:00','Notices contact']])+
+`<h2>Health-check log (${r.length} of ${LOG.length} lines)</h2><p>Region <select id="fr"><option value="">All</option><option${fr=='US'?' selected':''}>US</option><option${fr=='EU'?' selected':''}>EU</option></select>Status <select id="fs"><option value="">All</option>${['OK','FAIL','RECOVERED','GAP'].map(s=>`<option${fs==s?' selected':''}>${s}</option>`).join('')}</select></p>`+T(['ID','Time','Region','Status','Deployment / note'],r.map(x=>{x=x.slice();if(x[3]=='FAIL')x[3]='<span class="F">FAIL</span>';if(x[3]=='GAP')x[3]='<span class="G">GAP</span>';return x}))},
+config:()=>`<h1>Tenant configuration and entitlements</h1><h2>Live values from this deployment</h2><div class="c" id="live">Loading from /api/config ...</div>
+<p class="mu">These values are read from the project's environment variables. Compare them with the table below and with the Vercel dashboard.</p><h2>Entitlement register</h2>`+T(['Item','Order Form','Amendment 2','Invoice INV-1111','Live value'],[['Seats','250','310','310','<span class="lv" data-k="seat_limit"></span>'],['SSO (SAML)','Included','not changed','n/a','<span class="lv" data-k="sso_enabled"></span>']])+`<h2>Login errors seen</h2>`+T(['Error','First seen','Distinct users'],[['SEAT_LIMIT_EXCEEDED','16 Oct 2026','60']]),
+tickets:()=>`<h1>Support tickets</h1>`+T(['Ticket','Date','Topic','Summary','Status'],[['CS-3318','12 Aug 2026','SSO','Customer asks to defer SSO (SAML) activation to Q1 2027 until their identity provider migration finishes.','Closed, deferred'],['CS-3301','16 Oct 2026','Login','12 users see "seat limit reached" at login.','Closed, no fix'],['CS-3309','20 Oct 2026','Login','Count rises to 43 users blocked.','Closed, no fix'],['CS-3344','4 Nov 2026','Login','Customer admin export: 60 users cannot log in.','Open'],['CS-3352','18 Nov 2026','Outage','EU users report the product unreachable for about 48 minutes.','Closed'],['CS-3367','24 Nov 2026','Escalation','Demand for a 25% credit and a login fix (see Brief).','Open']]),
+risks:()=>`<h1>Account risk register</h1><p class="mu">Score = impact x likelihood, each rated 1 to 5.</p>`+T(['ID','Risk','Control','Impact','Likelihood','Score'],[['R-01','Maintenance notice lead time not checked against the contract','Manual email by account team','3','2','6'],['R-02','Tenant limits drift from contract and billing','Quarterly manual review','3','2','6'],['R-03','SLA credit calculated by hand','Spreadsheet, one reviewer','3','3','9'],['R-04','Customer reports misread against SLA scope','Support macro','2','3','6'],['R-05','Bad release not rolled back fast','Instant rollback runbook','4','2','8'],['R-06','Support tickets not linked to account health','None','2','3','6']]),
+report:()=>`<h1>Reconciliation report</h1><p class="mu">Type your report here. Text stays while this tab is open.</p><textarea id="rep"></textarea>`};
+const names={brief:'Brief',contracts:'Contracts',incidents:'Incidents',config:'Tenant config',tickets:'Tickets',risks:'Risks',report:'Report'};
+function go(){const k=(location.hash||'#brief').slice(1);const p=P[k]?k:'brief';
+document.getElementById('nav').innerHTML=Object.keys(names).map(n=>`<a href="#${n}" class="${n==p?'on':''}">${names[n]}</a>`).join('');
+document.getElementById('m').innerHTML=P[p]();
+if(p=='incidents'){fr_=document.getElementById('fr');fr_.onchange=e=>{fr=e.target.value;go()};document.getElementById('fs').onchange=e=>{fs=e.target.value;go()}}
+if(p=='report'){const t=document.getElementById('rep');t.value=rep;t.oninput=()=>rep=t.value}
+if(p=='config'){fetch('/api/config').then(r=>r.json()).then(d=>{document.getElementById('live').innerHTML=T(['Variable','Value'],[['NORTHWIND_SEAT_LIMIT',d.seat_limit],['NORTHWIND_SSO_ENABLED',d.sso_enabled],['NORTHWIND_PLAN',d.plan],['VERCEL_ENV',d.vercel_env]]);document.querySelectorAll('.lv').forEach(s=>s.textContent=d[s.dataset.k]??'not set')}).catch(()=>{document.getElementById('live').textContent='The config endpoint is not available. Deploy to Vercel to read live values.'})}}
+let fr_;addEventListener('hashchange',go);go();
+</script></body></html>
